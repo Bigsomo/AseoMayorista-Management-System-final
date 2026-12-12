@@ -1,0 +1,30 @@
+ASEOMAYORISTA - ESTADO DE LA ENTREGA
+Fecha: 09-12-2026
+
+Se entrega una copia íntegra del proyecto recibido, organizada en su estructura original.
+
+IMPORTANTE: esta entrega NO constituye una versión corregida ni certificada para producción.
+No fue posible ejecutar la compilación Maven en este entorno porque Maven no está instalado.
+Por lo tanto, no se puede afirmar que compile, que todas las vistas carguen datos al iniciar,
+ni que los métodos DAO/Repository/Service/Controller estén completos y probados.
+
+Hallazgos preliminares al inspeccionar el código:
+- El proyecto declara Java 21, JavaFX 21, Maven y MySQL.
+- Se encontraron 62 archivos Java y 11 vistas FXML.
+- Hay varias clases de controlador, DAO, Repository y Service con contenido muy reducido
+  (menos de 300 bytes), por lo que requieren revisión de implementación y conexión entre capas.
+- La conexión MySQL usa ASEO_DB_URL, ASEO_DB_USER y ASEO_DB_PASSWORD; si no se configuran,
+  utiliza root sin contraseña, lo que NO es apropiado para producción.
+- El README original indica que no incluye emisión DTE/SII certificada ni procesamiento real
+  de pagos con tarjeta.
+
+Para validar y completar la corrección en un entorno con Maven y MySQL:
+1. Configurar un usuario MySQL dedicado y variables de entorno seguras.
+2. Crear/actualizar la base de datos usando los SQL incluidos, según sea instalación nueva
+   o actualización existente.
+3. Ejecutar: mvn clean test
+4. Ejecutar: mvn clean javafx:run
+5. Probar carga inicial de cada vista, operaciones CRUD, permisos, ventas y transacciones.
+
+No se han inventado cambios de código ni se declara como corregido aquello que no pudo compilarse
+ni probarse.
