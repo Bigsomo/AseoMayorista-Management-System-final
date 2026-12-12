@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.aseomayoristamanagementsystem.controller.InventarioController"
+      spacing="14"
+      styleClass="module-view">
+
+    <padding>
+        <Insets top="20" right="22" bottom="20" left="22"/>
+    </padding>
+
+    <!-- ENCABEZADO -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+
+        <VBox spacing="4">
+            <Label fx:id="tituloLabel"
+                   text="Historial de inventario"
+                   styleClass="section-title"/>
+
+            <Label text="Registro de entradas, salidas y ajustes de stock"
+                   styleClass="subtitle"/>
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Actualizar"
+                onAction="#actualizar"/>
+
+        <Button text="+ Nuevo movimiento"
+                onAction="#nuevo"
+                styleClass="primary-button"/>
+
+    </HBox>
+
+    <Separator/>
+
+    <!-- BÚSQUEDA -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+
+        <TextField fx:id="filtroField"
+                   promptText="Buscar por producto, código, usuario o movimiento..."
+                   HBox.hgrow="ALWAYS"/>
+
+        <Button text="Buscar"
+                onAction="#actualizar"/>
+
+    </HBox>
+
+    <!-- TABLA -->
+    <TableView fx:id="tabla"
+               VBox.vgrow="ALWAYS">
+
+        <placeholder>
+            <Label text="No hay movimientos registrados."/>
+        </placeholder>
+
+    </TableView>
+
+    <!-- PIE -->
+    <HBox alignment="CENTER_LEFT">
+
+        <Label fx:id="estadoLabel"
+               text="Movimientos registrados: 0"
+               styleClass="hint"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Label text="Historial de movimientos"
+               styleClass="hint"/>
+
+    </HBox>
+
+</VBox>

@@ -1,0 +1,1 @@
+package cl.duoc.aseomayoristamanagementsystem.service; import cl.duoc.aseomayoristamanagementsystem.repository.InventarioRepository; public class InventarioService extends ServicioEntidad { public InventarioService(InventarioRepository r){super(r);} }

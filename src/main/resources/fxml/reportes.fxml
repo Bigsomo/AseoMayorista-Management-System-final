@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.aseomayoristamanagementsystem.controller.ReportesController"
+      spacing="14"
+      style="-fx-background-color: #f4f6f9;">
+
+    <padding>
+        <Insets top="20" right="22" bottom="18" left="22"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="3">
+            <Label text="REPORTES Y ANÁLISIS" style="-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #172554;"/>
+            <Label text="Indicadores de ventas, compras e inventario" style="-fx-text-fill: #64748b;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Actualizar" onAction="#actualizar"
+                style="-fx-background-color: #1d4ed8; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Desde:"/>
+        <DatePicker fx:id="desdePicker" prefWidth="145"/>
+        <Label text="Hasta:"/>
+        <DatePicker fx:id="hastaPicker" prefWidth="145"/>
+        <Button text="Aplicar filtro" onAction="#actualizar"/>
+        <Button text="Este mes" onAction="#esteMes"/>
+        <Button text="Histórico" onAction="#limpiarFechas"/>
+    </HBox>
+
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+        </columnConstraints>
+
+        <VBox spacing="7" GridPane.columnIndex="0"
+              style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 14;">
+            <Label text="VENTAS DEL PERÍODO" style="-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <Label fx:id="ventasLabel" text="0" wrapText="true"
+                   style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #15803d;"/>
+        </VBox>
+
+        <VBox spacing="7" GridPane.columnIndex="1"
+              style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 14;">
+            <Label text="COMPRAS DEL PERÍODO" style="-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <Label fx:id="comprasLabel" text="0" wrapText="true"
+                   style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #1d4ed8;"/>
+        </VBox>
+
+        <VBox spacing="7" GridPane.columnIndex="2"
+              style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 14;">
+            <Label text="CATÁLOGO ACTIVO" style="-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <Label fx:id="productosLabel" text="0 productos" wrapText="true"
+                   style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
+        </VBox>
+
+        <VBox spacing="7" GridPane.columnIndex="3"
+              style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 14;">
+            <Label text="ALERTA DE INVENTARIO" style="-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <Label fx:id="stockBajoLabel" text="0 productos" wrapText="true"
+                   style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #b45309;"/>
+        </VBox>
+    </GridPane>
+
+    <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+            <Tab text="Ventas">
+                <TableView fx:id="ventasTabla">
+                    <placeholder><Label text="No hay ventas para el período seleccionado."/></placeholder>
+                </TableView>
+            </Tab>
+            <Tab text="Compras">
+                <TableView fx:id="comprasTabla">
+                    <placeholder><Label text="No hay compras para el período seleccionado."/></placeholder>
+                </TableView>
+            </Tab>
+            <Tab text="Stock bajo">
+                <TableView fx:id="stockTabla">
+                    <placeholder><Label text="No hay productos bajo el stock mínimo."/></placeholder>
+                </TableView>
+            </Tab>
+            <Tab text="Más vendidos">
+                <TableView fx:id="productosTabla">
+                    <placeholder><Label text="No hay ventas de productos en el período seleccionado."/></placeholder>
+                </TableView>
+            </Tab>
+        </tabs>
+    </TabPane>
+
+    <Label fx:id="estadoLabel" text="Cargando reportes..."
+           style="-fx-text-fill: #64748b; -fx-font-size: 11px;"/>
+</VBox>

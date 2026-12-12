@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="cl.duoc.aseomayoristamanagementsystem.controller.FormularioMovimientoController"
+      spacing="15"
+      prefWidth="480"
+      styleClass="module-view">
+
+	<padding>
+		<Insets top="22" right="25" bottom="22" left="25"/>
+	</padding>
+
+	<Label text="Registrar movimiento de inventario"
+           styleClass="section-title"/>
+
+	<Label text="Producto"/>
+
+	<ComboBox fx:id="productoCombo"
+              promptText="Seleccione un producto"
+              maxWidth="Infinity"/>
+
+	<Label text="Tipo de movimiento"/>
+
+	<ComboBox fx:id="tipoCombo"
+              promptText="Seleccione el movimiento"
+              maxWidth="Infinity"/>
+
+	<Label text="Cantidad"/>
+
+	<TextField fx:id="cantidadField"
+               promptText="Ingrese la cantidad"/>
+
+	<Label text="Observación"/>
+
+	<TextArea fx:id="observacionField"
+              promptText="Detalle del movimiento"
+              prefRowCount="3"
+              wrapText="true"/>
+
+	<HBox alignment="CENTER_RIGHT" spacing="10">
+		<Button text="Cancelar"
+                onAction="#cancelar"/>
+		<Button text="Guardar"
+                onAction="#guardar"
+                styleClass="primary-button"/>
+	</HBox>
+
+</VBox>

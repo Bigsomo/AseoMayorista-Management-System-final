@@ -1,0 +1,1 @@
+package cl.duoc.aseomayoristamanagementsystem.repository; import cl.duoc.aseomayoristamanagementsystem.dao.ProductoDAO; public class ProductoRepository extends EntidadRepository { public ProductoRepository(ProductoDAO dao){super(dao);} }

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.aseomayoristamanagementsystem.controller.DetalleCompraController"
+      spacing="12"
+      prefWidth="750"
+      prefHeight="480">
+
+    <padding>
+        <Insets top="15" right="18" bottom="15" left="18"/>
+    </padding>
+
+    <Label text="DETALLE DE COMPRA"
+           style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="15" vgap="8">
+        <Label text="N° Compra:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="0"/>
+
+        <Label fx:id="idCompraLabel"
+               GridPane.columnIndex="1"
+               GridPane.rowIndex="0"/>
+
+        <Label text="Proveedor:"
+               GridPane.columnIndex="2"
+               GridPane.rowIndex="0"/>
+
+        <Label fx:id="proveedorLabel"
+               GridPane.columnIndex="3"
+               GridPane.rowIndex="0"/>
+
+        <Label text="Fecha:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="1"/>
+
+        <Label fx:id="fechaLabel"
+               GridPane.columnIndex="1"
+               GridPane.rowIndex="1"/>
+
+        <Label text="Usuario:"
+               GridPane.columnIndex="2"
+               GridPane.rowIndex="1"/>
+
+        <Label fx:id="usuarioLabel"
+               GridPane.columnIndex="3"
+               GridPane.rowIndex="1"/>
+    </GridPane>
+
+    <Label text="PRODUCTOS DE LA COMPRA"
+           style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+
+    <TableView fx:id="tablaDetalle" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Código" prefWidth="110"/>
+            <TableColumn fx:id="colProducto" text="Producto" prefWidth="200"/>
+            <TableColumn fx:id="colCantidad" text="Cantidad" prefWidth="90"/>
+            <TableColumn fx:id="colPrecio" text="Precio unitario" prefWidth="120"/>
+            <TableColumn fx:id="colSubtotal" text="Subtotal" prefWidth="140"/>
+        </columns>
+    </TableView>
+
+    <HBox alignment="CENTER_RIGHT" spacing="15">
+        <Label text="TOTAL:"
+               style="-fx-font-size: 17px; -fx-font-weight: bold;"/>
+
+        <Label fx:id="totalLabel"
+               style="-fx-font-size: 19px; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Cerrar"
+                onAction="#cerrar"
+                prefWidth="110"/>
+    </HBox>
+
+</VBox>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?><?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.aseomayoristamanagementsystem.controller.UsuariosController" spacing="12" styleClass="module-view">
+ <padding><Insets top="20" right="22" bottom="20" left="22"/></padding>
+ <HBox alignment="CENTER_LEFT" spacing="10"><Label text="Administración de usuarios" styleClass="section-title"/><Region HBox.hgrow="ALWAYS"/><Button text="Actualizar" onAction="#actualizar"/></HBox>
+ <GridPane hgap="10" vgap="9"><columnConstraints><ColumnConstraints minWidth="110"/><ColumnConstraints hgrow="ALWAYS"/><ColumnConstraints minWidth="110"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+  <Label text="Nombre completo" GridPane.rowIndex="0" GridPane.columnIndex="0"/><TextField fx:id="nombreField" promptText="Nombre del usuario" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+  <Label text="Nombre de usuario" GridPane.rowIndex="0" GridPane.columnIndex="2"/><TextField fx:id="usernameField" promptText="usuario" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+  <Label text="Contraseña" GridPane.rowIndex="1" GridPane.columnIndex="0"/><PasswordField fx:id="passwordField" promptText="Mínimo 8 caracteres" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+  <Label text="Rol" GridPane.rowIndex="1" GridPane.columnIndex="2"/><ComboBox fx:id="rolCombo" promptText="Seleccione rol" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+ </GridPane>
+ <HBox spacing="8"><Button text="Nuevo / Limpiar" onAction="#nuevo"/><Button text="Guardar usuario" onAction="#guardar" styleClass="primary-button"/><Button text="Activar / Desactivar seleccionado" onAction="#cambiarEstado"/></HBox>
+ <Label text="Seleccione una fila para editar. Al editar, deje la contraseña vacía para mantener la actual." styleClass="subtitle"/>
+ <TableView fx:id="tablaUsuarios" VBox.vgrow="ALWAYS"><columns><TableColumn fx:id="colId" text="ID" prefWidth="65"/><TableColumn fx:id="colNombre" text="Nombre" prefWidth="220"/><TableColumn fx:id="colUsername" text="Usuario" prefWidth="160"/><TableColumn fx:id="colRol" text="Rol" prefWidth="120"/><TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/></columns></TableView>
+ <Label fx:id="estadoLabel" text="Listo" styleClass="hint"/>
+</VBox>

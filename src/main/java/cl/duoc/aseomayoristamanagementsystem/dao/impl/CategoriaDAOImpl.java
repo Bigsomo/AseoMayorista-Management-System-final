@@ -1,0 +1,1 @@
+package cl.duoc.aseomayoristamanagementsystem.dao.impl; import cl.duoc.aseomayoristamanagementsystem.dao.CategoriaDAO; public abstract class CategoriaDAOImpl extends JdbcEntidadDAOImpl implements CategoriaDAO { protected String tabla(){return "categorias";} protected String columnaId(){return "id_categoria";} }

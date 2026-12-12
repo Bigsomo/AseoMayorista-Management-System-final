@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.aseomayoristamanagementsystem.controller.FormularioCompraController"
+      spacing="8"
+      prefWidth="650"
+      prefHeight="560">
+
+	<padding>
+		<Insets top="12" right="18" bottom="12" left="18"/>
+	</padding>
+
+	<Label text="REGISTRAR NUEVA COMPRA"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+	<GridPane hgap="12" vgap="7">
+		<columnConstraints>
+			<ColumnConstraints minWidth="100"/>
+			<ColumnConstraints hgrow="ALWAYS"/>
+		</columnConstraints>
+
+		<Label text="Proveedor:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+		<ComboBox fx:id="proveedorCombo"
+                  promptText="Seleccione proveedor"
+                  maxWidth="Infinity"
+                  GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+		<Label text="Producto:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+		<ComboBox fx:id="productoCombo"
+                  promptText="Seleccione producto"
+                  maxWidth="Infinity"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+		<Label text="Cantidad:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+		<TextField fx:id="cantidadField"
+                   promptText="Ingrese cantidad"
+                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+		<Label text="Precio unitario:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+		<TextField fx:id="precioField"
+                   promptText="Precio de compra"
+                   GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+	</GridPane>
+
+	<Button text="Agregar producto"
+            onAction="#agregarProducto"
+            maxWidth="Infinity"/>
+
+	<Label text="Detalle de la compra"
+           style="-fx-font-weight: bold;"/>
+
+	<TableView fx:id="tablaDetalle"
+               VBox.vgrow="ALWAYS"
+               prefHeight="190">
+		<columns>
+			<TableColumn fx:id="colCodigo" text="Código" prefWidth="95"/>
+			<TableColumn fx:id="colProducto" text="Producto" prefWidth="190"/>
+			<TableColumn fx:id="colCantidad" text="Cantidad" prefWidth="75"/>
+			<TableColumn fx:id="colPrecio" text="Precio" prefWidth="100"/>
+			<TableColumn fx:id="colSubtotal" text="Subtotal" prefWidth="100"/>
+		</columns>
+	</TableView>
+
+	<Label fx:id="totalLabel"
+           text="TOTAL: $0"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+	<HBox spacing="10" alignment="CENTER_RIGHT">
+		<Button text="Cancelar"
+                onAction="#cancelar"
+                prefWidth="110"/>
+		<Button text="Registrar compra"
+                onAction="#registrarCompra"
+                prefWidth="150"
+                defaultButton="true"/>
+	</HBox>
+
+</VBox>

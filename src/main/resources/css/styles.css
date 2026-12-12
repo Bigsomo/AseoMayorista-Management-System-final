@@ -1,0 +1,17 @@
+.root{ -fx-font-family:"Segoe UI",Arial; -fx-background-color:#f3f6fa; }
+.login-root{ -fx-background-color:linear-gradient(to bottom right,#102b46,#1d5274); }
+.login-card{ -fx-background-color:white; -fx-background-radius:14; -fx-effect:dropshadow(gaussian,rgba(0,0,0,.22),24,0,0,8); }
+.brand{ -fx-font-size:25px; -fx-font-weight:bold; -fx-text-fill:#163b5b; }
+.brand-light{ -fx-font-size:20px; -fx-font-weight:bold; -fx-text-fill:white; }
+.subtitle,.hint{ -fx-text-fill:#718096; -fx-font-size:12px; }
+.error-label{ -fx-text-fill:#b42318; }
+.primary-button{ -fx-background-color:#1673a5; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius:6; -fx-padding:9 16; }
+.secondary-button{ -fx-background-color:#e7eef4; -fx-text-fill:#173b58; }
+.topbar{ -fx-background-color:#153b59; }
+.page-title{ -fx-padding:16 22 16 22; -fx-font-size:21px; -fx-font-weight:bold; -fx-text-fill:#193c59; }
+.sidebar{ -fx-background-color:#e7edf3; }
+.sidebar .button{ -fx-alignment:CENTER_LEFT; -fx-background-color:transparent; -fx-text-fill:#23445f; -fx-padding:10 12; }
+.sidebar .button:hover{ -fx-background-color:#d4e2ed; }
+.content-area,.module-view{ -fx-background-color:#f5f7fa; }
+.section-title{ -fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#193c59; }
+.metric-card{ -fx-background-color:white; -fx-background-radius:10; -fx-padding:22; -fx-spacing:8; -fx-min-height:100; -fx-effect:dropshadow(gaussian,rgba(25,60,89,.08),12,0,0,3); }

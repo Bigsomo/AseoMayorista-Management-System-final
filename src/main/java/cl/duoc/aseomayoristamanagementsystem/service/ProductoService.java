@@ -1,0 +1,1 @@
+package cl.duoc.aseomayoristamanagementsystem.service; import cl.duoc.aseomayoristamanagementsystem.repository.ProductoRepository; public class ProductoService extends ServicioEntidad { public ProductoService(ProductoRepository r){super(r);} }

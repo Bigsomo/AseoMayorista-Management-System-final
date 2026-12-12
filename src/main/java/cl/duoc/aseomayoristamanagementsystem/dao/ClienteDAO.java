@@ -1,0 +1,1 @@
+package cl.duoc.aseomayoristamanagementsystem.dao; public interface ClienteDAO extends EntidadDAO { }
